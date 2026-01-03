@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Imy - Objectif -15kg</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e3a8a 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container { max-width: 1000px; margin: 0 auto; }
+
+       
+        .dashboard {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .main-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.25);
+            padding: 15px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .label { font-size: 11px; color: #93c5fd; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; display: block; }
+        .value { font-size: 20px; font-weight: 800; color: #fff; }
+        .unit { font-size: 12px; color: #93c5fd; font-weight: normal; }
+
+        
+        .macros-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+
+        .macro-item { text-align: center; }
+        .macro-item .value { font-size: 18px; }
+        .p-color { color: #f87171; } /* Protéines */
+        .f-color { color: #fbbf24; } /* Fats */
+        .c-color { color: #60a5fa; } /* Carbs */
+
+    
+        .burn-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .burn-card {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 12px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+       
+        .nav-group { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 12px;
+            background: var(--glass);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn.active { background: var(--primary); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+
+        .card {
+            background: var(--glass);
+            border-radius: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+        
+        .card-header { padding: 18px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+        .card-content { display: none; padding: 0 20px 20px 20px; border-top: 1px solid rgba(255,255,255,0.05); }
+        .card-content.show { display: block; }
+        .hidden { display: none; }
+
+        .tag { display: inline-block; padding: 3px 8px; background: rgba(255,255,255,0.1); border-radius: 6px; font-size: 11px; margin: 2px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="dashboard">
+        <div class="main-stats">
+            <div class="stat-box">
+                <span class="label">Poids Actuel</span>
+                <span class="value">102 <span class="unit">kg</span></span>
+            </div>
+            <div class="stat-box">
+                <span class="label">Taille</span>
+                <span class="value">191 <span class="unit">cm</span></span>
+            </div>
+            <div class="stat-box" style="border: 1px solid var(--primary);">
+                <span class="label" style="color: var(--primary);">Objectif Jour</span>
+                <span class="value">2500 <span class="unit">kcal</span></span>
+            </div>
+            <div class="stat-box">
+                <span class="label">Prévision</span>
+                <span class="value" style="color: var(--success);">-1kg <span class="unit">/sem</span></span>
+            </div>
+        </div>
+
+        <div class="macros-grid">
+            <div class="macro-item">
+                <span class="label">Protéines</span>
+                <span class="value p-color">185<span class="unit">g</span></span>
+            </div>
+            <div class="macro-item">
+                <span class="label">Lipides (Fat)</span>
+                <span class="value f-color">82<span class="unit">g</span></span>
+            </div>
+            <div class="macro-item">
+                <span class="label">Glucides</span>
+                <span class="value c-color">280<span class="unit">g</span></span>
+            </div>
+        </div>
+
+        <div class="burn-section">
+            <div class="burn-card">
+                <span style="font-size: 24px;">🚶</span>
+                <div>
+                    <span class="label">Marche 45m+</span>
+                    <span class="value" style="font-size: 16px;">-300 <span class="unit">kcal</span></span>
+                </div>
+            </div>
+            <div class="burn-card">
+                <span style="font-size: 24px;">🏋️</span>
+                <div>
+                    <span class="label">Muscu 1h</span>
+                    <span class="value" style="font-size: 16px;">-450 <span class="unit">kcal</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-group">
+        <button class="btn active" onclick="switchTab('menu')">🍽️ Nutrition</button>
+        <button class="btn" onclick="switchTab('workout')">💪 Sport</button>
+    </div>
+
+    <div class="nav-group" id="days-nav"></div>
+
+    <div id="menu-view">
+        <h3 id="day-title" style="margin-bottom: 15px;">Lundi</h3>
+        <div id="meals-list"></div>
+    </div>
+
+    <div id="workout-view" class="hidden">
+        <h3>Programme Entraînement</h3>
+        <div id="workout-list" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+<script>
+    const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+    let currentDay = 'Lundi';
+
+    const menusData = {
+        Lundi: [
+            { id: 'l1', type: 'P-Déjeuner', name: 'Omelette complète', cal: 560, prot: 40, ing: ['3 œufs', '100g dinde', '50g épinards', '50g avoine'] },
+            { id: 'l2', type: 'Déjeuner', name: 'Poulet & Riz complet', cal: 650, prot: 50, ing: ['180g poulet', '80g riz cru', '150g brocolis'] },
+            { id: 'l3', type: 'Collation', name: 'Fromage blanc & Fruits', cal: 250, prot: 15, ing: ['150g fromage blanc', '100g fraises', '20g amandes'] },
+            { id: 'l4', type: 'Dîner', name: 'Saumon & Patate douce', cal: 540, prot: 45, ing: ['150g saumon', '200g patate douce', '150g haricots'] }
+        ],
+        Mardi: [
+            { id: 'm1', type: 'P-Déjeuner', name: 'Porridge & œufs', cal: 520, prot: 35, ing: ['60g avoine', '200ml lait', '1 banane', '2 œufs'] },
+            { id: 'm2', type: 'Déjeuner', name: 'Dinde & Quinoa', cal: 650, prot: 50, ing: ['170g dinde', '60g quinoa cru', '150g poivrons'] },
+            { id: 'm3', type: 'Collation', name: 'Fromage blanc & Pomme', cal: 250, prot: 20, ing: ['150g fromage blanc', '1 pomme', '20g noix'] },
+            { id: 'm4', type: 'Dîner', name: 'Poisson blanc & Patate douce', cal: 580, prot: 45, ing: ['180g cabillaud', '200g patate douce', '150g brocolis'] }
+        ],
+        Mercredi: [
+            { id: 'me1', type: 'P-Déjeuner', name: 'Toast Avocat & œufs', cal: 500, prot: 30, ing: ['80g pain complet', '60g avocat', '2 œufs'] },
+            { id: 'me2', type: 'Déjeuner', name: 'Steak de bœuf maigre', cal: 650, prot: 50, ing: ['150g bœuf', '80g riz cru', 'Courgettes'] },
+            { id: 'me3', type: 'Collation', name: 'Yaourt & Amandes', cal: 250, prot: 15, ing: ['150g yaourt 0%', '1 orange', '20g amandes'] },
+            { id: 'me4', type: 'Dîner', name: 'Poulet rôti & Patate douce', cal: 600, prot: 45, ing: ['180g poulet', '200g patate douce', '150g brocolis'] }
+        ],
+        Jeudi: [
+            { id: 'j1', type: 'P-Déjeuner', name: 'Smoothie & œufs', cal: 520, prot: 35, ing: ['250ml lait', '50g avoine', '1 banane', '2 œufs'] },
+            { id: 'j2', type: 'Déjeuner', name: 'Poulet grillé & Lentilles', cal: 650, prot: 50, ing: ['180g poulet', '150g lentilles', 'Carottes'] },
+            { id: 'j3', type: 'Collation', name: 'Fromage blanc & Fruits secs', cal: 250, prot: 15, ing: ['150g fromage blanc', '1 pomme', '20g noix'] },
+            { id: 'j4', type: 'Dîner', name: 'Poisson & Riz complet', cal: 580, prot: 45, ing: ['180g cabillaud', '80g riz cru', 'Brocolis'] }
+        ],
+        Vendredi: [
+            { id: 'v1', type: 'P-Déjeuner', name: 'Omelette & Pain complet', cal: 520, prot: 40, ing: ['3 œufs', '100g dinde', '60g pain complet', '50g avocat'] },
+            { id: 'v2', type: 'Déjeuner', name: 'Bœuf & Patate douce', cal: 650, prot: 50, ing: ['150g bœuf', '200g patate douce', 'Haricots verts'] },
+            { id: 'v3', type: 'Collation', name: 'Yaourt nature & Fruits', cal: 250, prot: 15, ing: ['150g yaourt 0%', '1 orange', '20g amandes'] },
+            { id: 'v4', type: 'Dîner', name: 'Poulet & Riz complet', cal: 580, prot: 45, ing: ['180g poulet', '80g riz cru', 'Brocolis'] }
+        ],
+        Samedi: [
+            { id: 's1', type: 'P-Déjeuner', name: 'Porridge & œufs', cal: 520, prot: 35, ing: ['60g avoine', '200ml lait', '1 banane', '2 œufs'] },
+            { id: 's2', type: 'Déjeuner', name: 'Dinde & Quinoa', cal: 650, prot: 50, ing: ['170g dinde', '60g quinoa cru', '150g poivrons'] },
+            { id: 's3', type: 'Collation', name: 'Fromage blanc & Noix', cal: 250, prot: 15, ing: ['150g fromage blanc', '100g fraises', '20g noix'] },
+            { id: 's4', type: 'Dîner', name: 'Poisson & Patate douce', cal: 580, prot: 45, ing: ['150g saumon', '200g patate douce', 'Brocolis'] }
+        ],
+        Dimanche: [
+            { id: 'd1', type: 'P-Déjeuner', name: 'Toast complet & Avocat', cal: 500, prot: 30, ing: ['80g pain complet', '60g avocat', '2 œufs'] },
+            { id: 'd2', type: 'Déjeuner', name: 'Poulet & Riz complet', cal: 650, prot: 50, ing: ['180g poulet', '80g riz cru', 'Carottes'] },
+            { id: 'd3', type: 'Collation', name: 'Yaourt & Fruits secs', cal: 250, prot: 15, ing: ['150g yaourt 0%', '1 pomme', '20g amandes'] },
+            { id: 'd4', type: 'Dîner', name: 'Poisson & Patate douce', cal: 600, prot: 45, ing: ['180g cabillaud', '200g patate douce', 'Haricots verts'] }
+        ]
+    };
+
+    const workoutsData = {
+        Lundi: { title: 'Musculation (Poussée) + Marche', burn: '750 kcal', ex: ['Dév. Couché', 'Dév. Militaire', 'Tricpes', 'Marche 45min'] },
+        Mardi: { title: 'Musculation (Tirage) + Marche', burn: '750 kcal', ex: ['Tractions', 'Rowing', 'Biceps', 'Marche 45min'] },
+        Mercredi: { title: 'Musculation (Jambes) + Marche', burn: '800 kcal', ex: ['Squat', 'Fentes', 'Presse', 'Marche 45min'] },
+        Jeudi: { title: 'Marche Rapide Active', burn: '400 kcal', ex: ['Marche 1h technique', 'Étirements'] },
+        Vendredi: { title: 'Full Body (Intense)', burn: '550 kcal', ex: ['Polyarticulaire', 'Gainage', 'Marche 20min'] },
+        Samedi: { title: 'Repos Actif', burn: '300 kcal', ex: ['Marche longue (1h+)', 'Mobilité'] },
+        Dimanche: { title: 'Marche & Préparation', burn: '300 kcal', ex: ['Marche 45min', 'Préparation repas'] }
+    };
+
+    function init() {
+        renderDays();
+        render();
+    }
+
+    function renderDays() {
+        document.getElementById('days-nav').innerHTML = days.map(d => `
+            <button class="btn ${d === currentDay ? 'active' : ''}" onclick="setDay('${d}')">${d}</button>
+        `).join('');
+    }
+
+    function setDay(d) {
+        currentDay = d;
+        renderDays();
+        render();
+    }
+
+    function switchTab(tab) {
+        document.getElementById('menu-view').classList.toggle('hidden', tab !== 'menu');
+        document.getElementById('workout-view').classList.toggle('hidden', tab !== 'workout');
+        document.querySelectorAll('.nav-group .btn').forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    function render() {
+        const mealsList = document.getElementById('meals-list');
+        document.getElementById('day-title').textContent = currentDay;
+        const meals = menusData[currentDay];
+        
+        mealsList.innerHTML = meals.map(m => `
+            <div class="card">
+                <div class="card-header" onclick="this.nextElementSibling.classList.toggle('show')">
+                    <div>
+                        <span class="label">${m.type}</span>
+                        <strong>${m.name}</strong>
+                    </div>
+                    <span class="tag" style="color:var(--primary)">${m.cal} kcal</span>
+                </div>
+                <div class="card-content">
+                    <div style="margin-top:10px;">
+                        ${m.ing.map(i => `<span class="tag">${i}</span>`).join('')}
+                        <br>
+                        <span class="tag" style="background:rgba(248,113,113,0.2); margin-top:10px;">Prot: ${m.prot}g</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        const workout = workoutsData[currentDay];
+        document.getElementById('workout-list').innerHTML = `
+            <div class="card" style="border-left: 4px solid var(--success)">
+                <div class="card-header">
+                    <div>
+                        <span class="label">Séance du jour</span>
+                        <strong>${workout.title}</strong>
+                    </div>
+                    <span class="tag" style="background:var(--success)">Total: ${workout.burn}</span>
+                </div>
+                <div class="card-content show">
+                    <ul style="padding-left:15px; margin-top:10px;">
+                        ${workout.ex.map(e => `<li style="margin-bottom:5px;">${e}</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `;
+    }
+
+    init();
+</script>
+
+</body>
+</html>
